@@ -1,6 +1,6 @@
 # OpenDCM
 
-An open-source, **read-only** iPhone and iPad app for Thermia iTec heat pumps, built with SwiftUI. It shows live data from your own Home Assistant: a flow diagram, history charts and the pump's menus.
+An open-source iPhone and iPad app for Thermia iTec heat pumps, built with SwiftUI. It shows live data from your own Home Assistant (a flow diagram, history charts and the pump's menus) and can change a few settings through the gateway's write function, behind Face ID.
 
 OpenDCM is **not affiliated with, endorsed by or connected to Thermia**. It does not use Thermia's name, graphics or cloud service.
 
@@ -8,23 +8,37 @@ OpenDCM is **not affiliated with, endorsed by or connected to Thermia**. It does
 
 ## What it looks like
 
-| Overview | Heating curve | Degree minutes |
-|---|---|---|
-| <img src="docs/screenshots/overview.jpg" width="250"> | <img src="docs/screenshots/heating-curve.jpg" width="250"> | <img src="docs/screenshots/degree-minutes.jpg" width="250"> |
-
-| Diagnosis and energy | Home screen widget |
-|---|---|
-| <img src="docs/screenshots/diagnosis-energy.jpg" width="250"> | <img src="docs/screenshots/widget.jpg" width="380"> |
-
-### iPad
-
-On iPad the overview uses two columns in landscape, with the display and the whole flow diagram visible without scrolling, and a stacked layout in portrait.
+The overview on iPad in landscape: alarm status, the display, the live flow diagram, degree minutes, diagnosis and today's electricity split.
 
 <img src="docs/screenshots/ipad-landscape.jpg" width="760">
 
-| Portrait | Outdoor unit today |
+| Portrait | Key values and energy |
 |---|---|
-| <img src="docs/screenshots/ipad-portrait.jpg" width="370"> | <img src="docs/screenshots/ipad-outdoor-unit.jpg" width="370"> |
+| <img src="docs/screenshots/ipad-portrait.jpg" width="370"> | <img src="docs/screenshots/ipad-key-values.jpg" width="370"> |
+
+### Changing settings
+
+Writing goes through the gateway's write function. Each change needs a Face ID unlock, and the gateway locks again as soon as the pump has confirmed the new value, or after 5 minutes without a change.
+
+<img src="docs/screenshots/change-settings.jpg" width="760">
+
+| Heating | Hot water and TOP-UP |
+|---|---|
+| <img src="docs/screenshots/write-heating.jpg" width="300"> | <img src="docs/screenshots/write-hot-water.jpg" width="440"> |
+
+### Charts and menus
+
+The radiator circuit is shown on its own. While hot water is charging (red band) or the pump defrosts (blue band), the sensors do not measure the radiators, so those minutes are left out of the radiator curves.
+
+<img src="docs/screenshots/element-chart.jpg" width="760">
+
+| Heating curve | Degree minutes | Menus |
+|---|---|---|
+| <img src="docs/screenshots/heating-curve.jpg" width="250"> | <img src="docs/screenshots/degree-minutes.jpg" width="250"> | <img src="docs/screenshots/menus-information.jpg" width="250"> |
+
+| Outdoor unit today | Home screen widget |
+|---|---|
+| <img src="docs/screenshots/ipad-outdoor-unit.jpg" width="370"> | <img src="docs/screenshots/widget.jpg" width="380"> |
 
 During a defrost, with today's electricity split into heating, hot water, defrost and standby:
 
@@ -35,14 +49,17 @@ The app is in Swedish for now. English is on the roadmap.
 ## Working today
 
 - **Live display**: a dot-matrix status panel with clock, outdoor and room temperature and the pump's status symbols (compressor, heating, hot water, defrost, fan, tank level), in three styles: OpenDCM's own graphite and green, a classic blue and a retro amber LCD. While hot water is produced the tank fills from the bottom up.
-- **Live flow diagram**: animated outdoor unit, compressor, heating circuit and hot-water tank, with flow direction reversed during defrost.
+- **Live flow diagram**: animated outdoor unit, compressor, heating circuit and hot-water tank, with flow direction reversed during defrost. The radiator circuit's own supply and return are kept apart from hot-water charging: while the pump charges hot water or rests, the house shows "paused" or "idle" instead of hot-water temperatures.
 - **Heating curve analysis**: the pump's actual supply setpoint per outdoor degree, plus room versus outdoor temperature, to tell whether the curve slope or a parallel offset needs adjusting.
 - **Degree minutes**: history with start, stop and auxiliary heat limits, compressor runs and defrosts.
 - **Diagnosis**: rule-of-thumb checks of supply versus target, ΔT, discharge pipe and room temperature.
-- **Menus**: Information and Service, mirroring the pump's own menu structure. Read-only.
-- **Alarms**: active alarm and alarm history.
+- **Daily statistics**: compressor starts per day for two weeks, and energy per day against outdoor temperature for a month.
+- **Hot water today**: number of charges, minutes, and when the last one ran.
+- **Change settings**: room setpoint, heating curve and its corrections, min/max supply, heat stop, setback, hot-water mode, hot water on/off and TOP-UP. Face ID unlock, one change per unlock, confirmed by the pump, with a change log.
+- **Menus**: Information and Service, mirroring the pump's own menu structure and the matching Home Assistant dashboard. Read-only.
+- **Alarms**: active alarm with its text, alarm history, and a separate state when the gateway cannot read the alarms.
 - **Outdoor unit**: running status from the unit's own run signal, plus starts and run time today.
-- **Where the electricity goes**: today's heat pump electricity split into heating, hot water, defrost and standby, drawn as a flow (Sankey) diagram.
+- **Where the electricity goes**: the heat pump's electricity split into heating, hot water, defrost and standby, for today or this month, drawn as a flow (Sankey) diagram.
 - **iPad layout**: two columns in landscape, stacked in portrait, larger charts.
 - **Widget**: home screen and lock screen widget with operating mode and key values.
 
@@ -58,11 +75,11 @@ Home Assistant
 OpenDCM
 ```
 
-The app never talks to the pump. It only reads entities from Home Assistant. The firmware that exposes the pump data is a separate project: [thermia-itec-dcm-esphome](https://github.com/Korsberg/thermia-itec-dcm-esphome).
+The app never talks to the pump directly. It reads entities from Home Assistant, and a change is a Home Assistant service call that the gateway carries out and confirms against the pump. The firmware that exposes the pump data is a separate project: [thermia-itec-dcm-esphome](https://github.com/Korsberg/thermia-itec-dcm-esphome).
 
 ## Status
 
-Early development. Read-only. See [docs/ROADMAP.md](docs/ROADMAP.md).
+Early development. Reading is complete; writing covers the settings above. See [docs/ROADMAP.md](docs/ROADMAP.md).
 
 ## Requirements
 
