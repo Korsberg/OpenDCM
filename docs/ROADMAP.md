@@ -13,3 +13,4 @@ Status as of December 2026.
 9. ✅ **iPad layout.**
 10. ✅ **Writing settings**: heating and hot water through the gateway's write function, with Face ID and a change log.
 11. ✅ **Radiator circuit and daily statistics**: radiator supply/return kept apart from hot water, compressor starts per day, energy against outdoor temperature.
+12. ✅ **Pulse and Thermia AI PRO**: a second animated live view, and the Thermia AI PRO Home Assistant app opened inside OpenDCM.

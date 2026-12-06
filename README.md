@@ -16,6 +16,14 @@ The overview on iPad in landscape: alarm status, the display, the live flow diag
 |---|---|
 | <img src="docs/screenshots/ipad-portrait.jpg" width="370"> | <img src="docs/screenshots/ipad-key-values.jpg" width="370"> |
 
+### Pulse
+
+A second live view next to the flow diagram, switched with **Flow | Pulse** above it. Pulse is an animated control-room view: mode badge, fan speed from the outdoor unit's rpm, compressor rings that spin with Hz, the two circulation pumps (candidates, 07D0 words 16/17), the tank filled to the display's charge level, auxiliary heat steps, power and today's energy. During defrost the outdoor unit frosts over and the flow towards it reverses. A long press forces a mode, to see every animation without the pump running.
+
+| iPhone | iPad |
+|---|---|
+| <img src="docs/screenshots/pulse-iphone.jpg" width="300"> | <img src="docs/screenshots/ipad-pulse.jpg" width="460"> |
+
 ### Changing settings
 
 Writing goes through the gateway's write function. Each change needs a Face ID unlock, and the gateway locks again as soon as the pump has confirmed the new value, or after 5 minutes without a change.
@@ -49,6 +57,8 @@ The app is in Swedish for now. English is on the roadmap.
 ## Working today
 
 - **Live display**: a dot-matrix status panel with clock, outdoor and room temperature and the pump's status symbols (compressor, heating, hot water, defrost, fan, tank level), in three styles: OpenDCM's own graphite and green, a classic blue and a retro amber LCD. While hot water is produced the tank fills from the bottom up.
+- **Pulse**: an animated live view (see above), as an alternative to the flow diagram. Same mode logic as the rest of the app, compressor frequency first.
+- **Thermia AI PRO**: the red brain icon at the top opens the [Thermia AI PRO](https://github.com/Korsberg/Thermia-AI-PRO) Home Assistant app (analysis, curve advice and learning) inside OpenDCM, through Home Assistant's ingress with the same token.
 - **Live flow diagram**: animated outdoor unit, compressor, heating circuit and hot-water tank, with flow direction reversed during defrost. The radiator circuit's own supply and return are kept apart from hot-water charging: while the pump charges hot water or rests, the house shows "paused" or "idle" instead of hot-water temperatures.
 - **Heating curve analysis**: the pump's actual supply setpoint per outdoor degree, plus room versus outdoor temperature, to tell whether the curve slope or a parallel offset needs adjusting.
 - **Degree minutes**: history with start, stop and auxiliary heat limits, compressor runs and defrosts.
@@ -56,7 +66,7 @@ The app is in Swedish for now. English is on the roadmap.
 - **Daily statistics**: compressor starts per day for two weeks, and energy per day against outdoor temperature for a month.
 - **Hot water today**: number of charges, minutes, and when the last one ran.
 - **Change settings**: room setpoint, heating curve and its corrections, min/max supply, heat stop, setback, hot-water mode, hot water on/off and TOP-UP. Face ID unlock, one change per unlock, confirmed by the pump, with a change log.
-- **Menus**: Information and Service, mirroring the pump's own menu structure and the matching Home Assistant dashboard. Read-only.
+- **Menus**: Information and Service, mirroring the pump's own menu structure and the matching Home Assistant dashboard, including nested submenus (for example Installation → System, Sensor calibration and Version). Read-only, with info buttons for settings such as the room factor.
 - **Alarms**: active alarm with its text, alarm history, and a separate state when the gateway cannot read the alarms.
 - **Outdoor unit**: running status from the unit's own run signal, plus starts and run time today.
 - **Where the electricity goes**: the heat pump's electricity split into heating, hot water, defrost and standby, for today or this month, drawn as a flow (Sankey) diagram.
