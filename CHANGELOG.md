@@ -1,6 +1,9 @@
 # Changelog
 
 ## Unreleased
+- Pulse: a second animated live view (Flow | Pulse switch), with circulation pumps, auxiliary heat steps and a test mode on long press. New screenshots for iPhone and iPad.
+- Thermia AI PRO opens inside the app from the red brain icon, through Home Assistant ingress.
+- Menus follow the updated Home Assistant dashboard, with nested submenus and sensor calibration.
 - Repository structure and documentation.
 - Work-in-progress screenshots and updated roadmap.
 - New screenshots: change settings, radiator chart, menus, iPad overview.
