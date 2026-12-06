@@ -20,6 +20,10 @@ The overview on iPad in landscape: alarm status, the display, the live flow diag
 
 A second live view next to the flow diagram, switched with **Flow | Pulse** above it. Pulse is an animated control-room view: mode badge, fan speed from the outdoor unit's rpm, compressor rings that spin with Hz, the two circulation pumps (candidates, 07D0 words 16/17), the tank filled to the display's charge level, auxiliary heat steps, power and today's energy. During defrost the outdoor unit frosts over and the flow towards it reverses. A long press forces a mode, to see every animation without the pump running.
 
+<img src="docs/screenshots/pulse.gif" width="380">
+
+*Recorded on iPhone: live heating, then idle, hot water, TOP-UP and defrost forced with the long-press test mode.*
+
 | iPhone | iPad |
 |---|---|
 | <img src="docs/screenshots/pulse-iphone.jpg" width="300"> | <img src="docs/screenshots/ipad-pulse.jpg" width="460"> |
