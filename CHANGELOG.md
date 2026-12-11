@@ -2,7 +2,6 @@
 
 ## Unreleased
 - Orbit: a third animated live view (Flow | Pulse | Orbit).
-- HA-kort: the Home Assistant dashboard's Flow, Orbit and Pulse cards shown inside the app, display only.
 - Circulation pumps: 0 % shown as stopped, 1–10 % as lowest speed, otherwise percent, in all views. New GIF of the three states.
 - Hot water blocked is shown in all three live views.
 - Calendar write in a more compact layout.
