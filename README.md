@@ -40,9 +40,6 @@ The two circulation pumps (07D0 words 16/17, still candidates) are shown the sam
 
 *The three pump states in the Pulse view.*
 
-### Home Assistant cards in the app
-
-The view **HA-kort** shows the same JavaScript cards as the Home Assistant dashboard (Flow, Orbit and Pulse) inside the app, so a card updated in Home Assistant can be copied into the app as it is. The cards are bundled in the app and fed with the app's own live values in the same form as Home Assistant's `hass.states`. Only the selected card is on the page, and it is removed when the view is hidden, so nothing animates in the background. The cards only display values; they write nothing.
 
 ### Changing settings
 
@@ -78,7 +75,6 @@ The app is in Swedish for now. English is on the roadmap.
 
 - **Live display**: a dot-matrix status panel with clock, outdoor and room temperature and the pump's status symbols (compressor, heating, hot water, defrost, fan, tank level), in three styles: OpenDCM's own graphite and green, a classic blue and a retro amber LCD. While hot water is produced the tank fills from the bottom up.
 - **Pulse and Orbit**: two animated live views (see above), as alternatives to the flow diagram. Same mode logic as the rest of the app, compressor frequency first. Circulation pumps shown as stopped, lowest speed or percent.
-- **Home Assistant cards**: the dashboard's own Flow, Orbit and Pulse cards, shown inside the app (see above).
 - **Thermia AI PRO**: the red brain icon at the top opens the [Thermia AI PRO](https://github.com/Korsberg/Thermia-AI-PRO) Home Assistant app (analysis, curve advice and learning) inside OpenDCM, through Home Assistant's ingress with the same token.
 - **Live flow diagram**: animated outdoor unit, compressor, heating circuit and hot-water tank, with flow direction reversed during defrost. The radiator circuit's own supply and return are kept apart from hot-water charging: while the pump charges hot water or rests, the house shows "paused" or "idle" instead of hot-water temperatures.
 - **Heating curve analysis**: the pump's actual supply setpoint per outdoor degree, plus room versus outdoor temperature, to tell whether the curve slope or a parallel offset needs adjusting.
